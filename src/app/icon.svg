@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="plasma" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#bc310b"/>
+      <stop offset=".19" stop-color="#ff8828"/>
+      <stop offset=".37" stop-color="#fff4ca"/>
+      <stop offset=".64" stop-color="#fffdf0"/>
+      <stop offset=".83" stop-color="#ffac43"/>
+      <stop offset="1" stop-color="#b92f0b"/>
+    </linearGradient>
+    <radialGradient id="corona">
+      <stop offset=".56" stop-color="#ffad40"/>
+      <stop offset=".68" stop-color="#c13a08"/>
+      <stop offset=".83" stop-color="#461306"/>
+      <stop offset="1" stop-color="#090605" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#060606"/>
+  <g transform="rotate(-17 32 32)">
+    <circle cx="33" cy="32" r="31" fill="url(#corona)"/>
+    <path fill="#ff711d" d="M-4 37C6 32 8 29 12 20C20 1 47 2 54 23C56 29 60 31 68 32L68 35C55 34 53 31 49 22C42 7 23 9 17 23C13 33 7 36-4 37Z"/>
+    <path fill="url(#plasma)" d="M-5 38C8 34 11 29 15 22C23 5 46 7 52 25C54 31 58 33 69 33L68 37C55 37 51 34 48 28C42 12 24 11 19 26C17 34 10 37-5 38Z"/>
+    <circle cx="33" cy="33" r="17.8" fill="#020202"/>
+    <path fill="#ff9a3a" d="M14 34C15 60 51 63 52 34C47 55 21 56 14 34Z"/>
+    <path fill="#fff3c6" d="M16 36C20 56 46 57 51 34C45 54 22 53 16 36Z"/>
+    <path fill="#c64209" d="M-4 36Q28 41 68 32Q33 46-4 40Z"/>
+    <path fill="url(#plasma)" d="M-4 36C15 34 39 38 68 31C53 38 21 42-4 38Z"/>
+    <path fill="#ff8732" d="M0 42Q29 45 67 34Q38 46 0 42Z"/>
+  </g>
+</svg>

@@ -1,0 +1,178 @@
+/* Scoped homepage anchor navigation styles and scroll offset fixes.
+ * Every rule stays pure by scoping to :global(html):has(.nav), so it only
+ * takes effect on the homepage and clears automatically on route navigation.
+ */
+
+:global(html):has(.nav) {
+  /* Homepage mobile header is 56px (3.5rem); keep 8px clearance instead of inner-route 7.25rem. */
+  scroll-padding-block-start: 4rem;
+}
+
+@media (min-width: 640px) {
+  :global(html):has(.nav) {
+    /* Homepage desktop header is 68px (4.25rem); keep 4px clearance. */
+    scroll-padding-block-start: 4.5rem;
+  }
+}
+
+/* Honor the homepage global motion pause switch for native anchor navigation. */
+:global(html[data-motion-paused="true"]):has(.nav) {
+  scroll-behavior: auto;
+}
+
+/* Prevent double offset between html scroll-padding-block-start and target scroll-margin. */
+:global(html):has(.nav) :global(#projects),
+:global(html):has(.nav) :global(#overview),
+:global(html):has(.nav) :global(#experience),
+:global(html):has(.nav) :global(#writing),
+:global(html):has(.nav) :global(#additional-systems),
+:global(html):has(.nav) :global(#contact) {
+  scroll-margin-top: 0;
+  scroll-margin-block-start: 0;
+}
+
+:global(html):has(.nav) :global([data-nav-focus-target="true"]:focus-visible) {
+  outline: 2px solid #9ec8f5;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .nav {
+    gap: 1.75rem;
+  }
+}
+
+.link {
+  --nav-accent: #f8b676;
+  --nav-accent-active: #fcd2a4;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: currentColor;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition-property: color, transform, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Restrained astronomy spectrum across the four section links (all >= 10:1 on #050608) */
+.link:nth-child(1) {
+  --nav-accent: #f8b676;
+  --nav-accent-active: #fcd2a4;
+}
+
+.link:nth-child(2) {
+  --nav-accent: #9ec8f5;
+  --nav-accent-active: #c7e0fb;
+}
+
+.link:nth-child(3) {
+  --nav-accent: #f5d0a4;
+  --nav-accent-active: #fde5c8;
+}
+
+.link:nth-child(4) {
+  --nav-accent: #b8d7f7;
+  --nav-accent-active: #dcebfa;
+}
+
+/* Accessible darker counterparts only when solid light header surface is active (>= 6:1 on #FAF9F6) */
+:global(html:not(.dark)):has(.nav) :global(header[data-header-surface="solid"]) .link:nth-child(1) {
+  --nav-accent: #9a4409;
+  --nav-accent-active: #783405;
+}
+
+:global(html:not(.dark)):has(.nav) :global(header[data-header-surface="solid"]) .link:nth-child(2) {
+  --nav-accent: #1456d1;
+  --nav-accent-active: #0e3f9c;
+}
+
+:global(html:not(.dark)):has(.nav) :global(header[data-header-surface="solid"]) .link:nth-child(3) {
+  --nav-accent: #7d4114;
+  --nav-accent-active: #5d2f0c;
+}
+
+:global(html:not(.dark)):has(.nav) :global(header[data-header-surface="solid"]) .link:nth-child(4) {
+  --nav-accent: #1b4b82;
+  --nav-accent-active: #12365e;
+}
+
+@media (min-width: 640px) {
+  .link {
+    font-size: 15px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    color: var(--nav-accent);
+    opacity: 1;
+  }
+
+  .link:hover::after {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+}
+
+.link:active {
+  color: var(--nav-accent-active);
+  transform: scale(0.96);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.375rem;
+  height: 1.5px;
+  background-color: var(--nav-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition-property: transform, opacity, background-color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.link[aria-current="location"] {
+  color: var(--nav-accent);
+}
+
+.link[aria-current="location"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.link:focus-visible {
+  outline: 2px solid #9ec8f5;
+  outline-offset: 4px;
+}
+
+:global(header[data-header-surface="solid"]) .link:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::after {
+    transition: none;
+  }
+
+  .link:active {
+    transform: none;
+  }
+}

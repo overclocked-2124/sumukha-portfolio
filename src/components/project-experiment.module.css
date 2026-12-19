@@ -1,0 +1,1207 @@
+/* Scoped styles for ProjectExperiment.
+ * Four distinct unboxed editorial interactives sitting inside .catalogue.
+ * Inherits --atlas-* tokens with safe fallbacks for standalone rendering.
+ */
+
+.root {
+  --pe-ink: var(--atlas-ink, #f6f9fd);
+  --pe-body: var(--atlas-body, #e0e8f2);
+  --pe-star: var(--atlas-starlight, #8fc2f5);
+  --pe-star-soft: var(--atlas-starlight-soft, #b8d8f8);
+  --pe-muted: var(--atlas-muted, #9eb3ca);
+  --pe-copper: var(--atlas-copper, #ffa759);
+  --pe-copper-bright: var(--atlas-copper-bright, #ffc58f);
+  --pe-copper-ink: var(--atlas-copper-ink, #120b05);
+  --pe-copper-soft: var(--atlas-copper-soft, rgba(255, 167, 89, 0.14));
+  --pe-copper-rule: var(--atlas-copper-rule, rgba(255, 167, 89, 0.46));
+  --pe-rule: var(--atlas-rule, rgba(143, 194, 245, 0.2));
+  --pe-rule-strong: var(--atlas-rule-strong, rgba(143, 194, 245, 0.36));
+
+  --pe-serif: var(--atlas-serif, Georgia, "Times New Roman", serif);
+  --pe-display: var(--atlas-display, system-ui, sans-serif);
+  --pe-sans: var(--atlas-sans, system-ui, sans-serif);
+  --pe-mono: var(--atlas-mono, ui-monospace, monospace);
+
+  position: relative;
+  width: 100%;
+  max-width: 525px;
+  min-width: 0;
+  padding: 12px 14px;
+  color: var(--pe-ink);
+  font-family: var(--pe-sans);
+  overflow-wrap: break-word;
+  container-type: inline-size;
+}
+
+/* Edge-less atmospheric scrim keeps fine hairlines legible even over bright dust without boxing. */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: radial-gradient(
+    ellipse 96% 94% at 50% 50%,
+    rgba(4, 7, 14, 0.78) 0%,
+    rgba(4, 7, 14, 0.62) 64%,
+    rgba(4, 7, 14, 0.28) 88%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--pe-rule-strong);
+}
+
+.figureTitle {
+  margin: 0;
+  font-family: var(--pe-serif);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--pe-ink);
+}
+
+.figureCaveat {
+  font-family: var(--pe-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--pe-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared tab overrides adapting src/components/ui/tabs.tsx to scoped atlas palette */
+.tabsRoot {
+  gap: 12px;
+}
+
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  border-bottom: 1px solid var(--pe-rule);
+  background: transparent;
+  padding: 0;
+}
+
+.tabTrigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 2px 8px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pe-muted);
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: left;
+  cursor: pointer;
+  transition-property: color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.tabTrigger[data-active] {
+  color: var(--pe-copper);
+  border-bottom-color: var(--pe-copper);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .tabTrigger:hover:not([data-active]) {
+    color: var(--pe-ink);
+  }
+}
+
+.tabTrigger:focus-visible {
+  outline: 2px solid var(--pe-copper);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Shared compact action button styles adapting src/components/ui/button.tsx */
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnPrimary {
+  min-height: 38px;
+  padding: 6px 13px;
+  border: 1px solid var(--pe-copper);
+  border-radius: 6px;
+  background: var(--pe-copper);
+  color: var(--pe-copper-ink);
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition-property: background-color, border-color, transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .btnPrimary:hover:not(:disabled) {
+    background: var(--pe-copper-bright);
+    border-color: var(--pe-copper-bright);
+  }
+}
+
+.btnOutline {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--pe-rule-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pe-body);
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition-property: color, border-color, background-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .btnOutline:hover:not(:disabled) {
+    color: var(--pe-ink);
+    border-color: var(--pe-star);
+    background: rgba(143, 194, 245, 0.08);
+  }
+}
+
+.btnQuiet {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pe-muted);
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition-property: color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .btnQuiet:hover:not(:disabled) {
+    color: var(--pe-ink);
+  }
+}
+
+.btnPrimary:focus-visible,
+.btnOutline:focus-visible,
+.btnQuiet:focus-visible {
+  outline: 2px solid var(--pe-copper);
+  outline-offset: 2px;
+}
+
+.btnPrimary:not(:disabled):active,
+.btnOutline:not(:disabled):active,
+.btnQuiet:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.captionNote {
+  margin: 0;
+  font-family: var(--pe-sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--pe-body);
+  text-wrap: pretty;
+}
+
+.captionMeta {
+  margin: 0;
+  font-family: var(--pe-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--pe-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sourceLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 10px;
+  border-top: 1px solid var(--pe-rule);
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--pe-copper);
+  text-decoration: underline;
+  text-decoration-color: var(--pe-copper-rule);
+  text-underline-offset: 3px;
+  transition-property: color, text-decoration-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .sourceLink:hover {
+    color: var(--pe-copper-bright);
+    text-decoration-color: var(--pe-copper-bright);
+  }
+}
+
+.sourceLink:focus-visible {
+  outline: 2px solid var(--pe-copper);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* =========================================================
+ * 1. ChipCheck — Unboxed Scientific Discovery Plot
+ * ========================================================= */
+
+.chipControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.episodeSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid var(--pe-rule);
+}
+
+.episodeBtn {
+  min-height: 36px;
+  padding: 4px 10px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pe-muted);
+  font-family: var(--pe-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition-property: color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.episodeBtn[aria-pressed="true"] {
+  color: var(--pe-ink);
+  border-bottom-color: var(--pe-star);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .episodeBtn:hover:not([aria-pressed="true"]) {
+    color: var(--pe-body);
+  }
+}
+
+.episodeBtn:focus-visible {
+  outline: 2px solid var(--pe-copper);
+  outline-offset: 2px;
+}
+
+.plotArea {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 14px;
+  border-top: 1px solid var(--pe-rule-strong);
+  border-bottom: 1px solid var(--pe-rule-strong);
+}
+
+.plotHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.plotShapeLabel {
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--pe-body);
+}
+
+.plotLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: var(--pe-mono);
+  font-size: 0.7rem;
+  color: var(--pe-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendRing {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pe-star-soft);
+  background: transparent;
+}
+
+.legendSolid {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--pe-copper);
+}
+
+.seriesRows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.seriesRow {
+  display: grid;
+  grid-template-columns: minmax(76px, 88px) minmax(0, 1fr) minmax(68px, 76px);
+  align-items: center;
+  gap: 12px;
+}
+
+.seriesNameGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.seriesName {
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pe-ink);
+}
+
+.seriesNameTpe {
+  color: var(--pe-copper);
+}
+
+.seriesNameRandom {
+  color: var(--pe-muted);
+}
+
+.seriesRuns {
+  font-family: var(--pe-mono);
+  font-size: 0.675rem;
+  line-height: 1.2;
+  color: var(--pe-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 28px;
+  padding-inline: 7px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.trackInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.trackAxis {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--pe-rule-strong);
+  transform: translateY(-50%);
+}
+
+.trackTick {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--pe-rule);
+  pointer-events: none;
+}
+
+/* Span connector constrained strictly within trackInner (zero horizontal overflow). */
+.trackSpan {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  transition-property: left, width, opacity;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trackSpanRandom {
+  height: 0;
+  border-top: 2px dashed var(--pe-muted);
+  opacity: 0.85;
+}
+
+.trackSpanTpe {
+  background: var(--pe-copper);
+}
+
+.trackSpanGpbo {
+  background: var(--pe-ink);
+}
+
+.markerDot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  transition-property: left, transform, opacity, border-color, background-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.markerHollow {
+  border: 2px solid var(--pe-ink);
+  background: #070b12;
+}
+
+.markerHollowRandom {
+  border-color: var(--pe-muted);
+}
+
+.markerHollowTpe {
+  border-color: var(--pe-copper);
+}
+
+.markerSolid {
+  border: 0;
+  background: var(--pe-ink);
+}
+
+.markerSolidRandom {
+  background: var(--pe-muted);
+}
+
+.markerSolidTpe {
+  background: var(--pe-copper);
+}
+
+.markerActive {
+  transform: translate(-50%, -50%) scale(1.24);
+}
+
+.markerDim {
+  opacity: 0.42;
+}
+
+.missingBar {
+  position: relative;
+  width: 100%;
+  font-family: var(--pe-mono);
+  font-size: 0.72rem;
+  color: var(--pe-muted);
+  font-style: italic;
+}
+
+.seriesValue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-family: var(--pe-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.seriesPrimaryVal {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pe-ink);
+}
+
+.seriesPrimaryTpe {
+  color: var(--pe-copper);
+}
+
+.seriesSecondaryVal {
+  font-size: 0.675rem;
+  color: var(--pe-muted);
+  white-space: nowrap;
+}
+
+.axisLabels {
+  display: grid;
+  grid-template-columns: minmax(76px, 88px) minmax(0, 1fr) minmax(68px, 76px);
+  gap: 12px;
+  margin-top: -6px;
+}
+
+.axisScale {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 7px;
+  font-family: var(--pe-mono);
+  font-size: 0.66rem;
+  color: var(--pe-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.statCallout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.statNoteTag {
+  font-family: var(--pe-mono);
+  font-size: 0.72rem;
+  color: var(--pe-copper);
+  font-variant-numeric: tabular-nums;
+}
+
+.emptyState {
+  padding-block: 16px;
+  border-top: 1px solid var(--pe-rule);
+  border-bottom: 1px solid var(--pe-rule);
+  font-family: var(--pe-sans);
+  font-size: 0.84rem;
+  color: var(--pe-muted);
+}
+
+/* =========================================================
+ * 2. VeloCell — Write-First Vertical Sequence Trace
+ * ========================================================= */
+
+.vcIdBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-family: var(--pe-mono);
+  font-size: 0.72rem;
+  color: var(--pe-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vcIdValue {
+  color: var(--pe-star-soft);
+}
+
+.vcMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding-block: 10px;
+  border-top: 1px solid var(--pe-rule);
+  border-bottom: 1px solid var(--pe-rule);
+}
+
+.vcMetricCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vcMetricLabel {
+  font-family: var(--pe-sans);
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--pe-muted);
+}
+
+.vcMetricValue {
+  font-family: var(--pe-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pe-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.vcMetricAccent {
+  color: var(--pe-copper);
+}
+
+.vcSequence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.vcStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0 12px;
+  padding-bottom: 10px;
+}
+
+.vcStep:last-child {
+  padding-bottom: 0;
+}
+
+.vcRailCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vcNodeDot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pe-rule-strong);
+  background: #070b12;
+  transition-property: border-color, background-color, transform;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+.vcRailLine {
+  flex: 1;
+  width: 1px;
+  min-height: 16px;
+  margin-top: 3px;
+  background: var(--pe-rule);
+  transition-property: background-color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+.vcNodeActive .vcNodeDot {
+  border-color: var(--pe-copper);
+  background: var(--pe-copper);
+  transform: scale(1.18);
+}
+
+.vcNodePassed .vcNodeDot {
+  border-color: var(--pe-star);
+  background: var(--pe-star);
+}
+
+.vcNodePassed .vcRailLine {
+  background: var(--pe-star);
+  opacity: 0.72;
+}
+
+.vcNodeDedup .vcNodeDot {
+  border-color: var(--pe-copper);
+  background: transparent;
+  transform: scale(1.18);
+}
+
+.vcNodeHalted .vcNodeDot {
+  border-color: var(--pe-rule);
+  background: transparent;
+}
+
+.vcNodeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 2px;
+  min-width: 0;
+  transition-property: opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+.vcNodeDim .vcNodeContent {
+  opacity: 0.45;
+}
+
+.vcNodeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.vcNodeName {
+  font-family: var(--pe-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--pe-ink);
+}
+
+.vcNodeTag {
+  font-family: var(--pe-mono);
+  font-size: 0.69rem;
+  line-height: 1.25;
+  color: var(--pe-muted);
+}
+
+.vcNodeTagAccent {
+  color: var(--pe-copper);
+  font-weight: 600;
+}
+
+.vcNodeTagStar {
+  color: var(--pe-star-soft);
+}
+
+.vcNodeDetail {
+  margin: 0;
+  font-family: var(--pe-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--pe-body);
+}
+
+.vcBarrier {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 10px;
+  font-family: var(--pe-mono);
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--pe-copper);
+}
+
+.vcBarrierRule {
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed var(--pe-copper-rule);
+}
+
+.vcOffStream {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--pe-rule);
+  font-family: var(--pe-sans);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--pe-muted);
+}
+
+.vcOffStream code {
+  font-family: var(--pe-mono);
+  font-size: 0.74rem;
+  color: var(--pe-star-soft);
+}
+
+/* =========================================================
+ * 3. Overwatch — Educational Event Specimen Index
+ * ========================================================= */
+
+.owStageStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--pe-rule);
+}
+
+.owStageItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 2px solid var(--pe-rule);
+  min-width: 0;
+  transition-property: border-color, color;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.owStageActive {
+  border-top-color: var(--pe-copper);
+}
+
+.owStageName {
+  font-family: var(--pe-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--pe-muted);
+  overflow-wrap: anywhere;
+}
+
+.owStageActive .owStageName {
+  color: var(--pe-copper);
+}
+
+.owStageRole {
+  font-family: var(--pe-sans);
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: var(--pe-muted);
+}
+
+.owStageActive .owStageRole {
+  color: var(--pe-body);
+}
+
+.owTabsRoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.owTabList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  border-top: 1px solid var(--pe-rule-strong);
+  border-bottom: 1px solid var(--pe-rule);
+  background: transparent;
+  padding: 0;
+}
+
+.owTabTrigger {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 6px 8px 10px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--pe-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--pe-body);
+  font-family: var(--pe-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  transition-property: color, border-color, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.owTabTrigger:last-child {
+  border-bottom: 0;
+}
+
+.owTabTrigger[data-active] {
+  color: var(--pe-copper);
+  border-left-color: var(--pe-copper);
+  background: rgba(255, 167, 89, 0.08);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .owTabTrigger:hover:not([data-active]) {
+    color: var(--pe-ink);
+    background: rgba(143, 194, 245, 0.06);
+  }
+}
+
+.owTabTrigger:focus-visible {
+  outline: 2px solid var(--pe-copper);
+  outline-offset: -2px;
+}
+
+.owTabHint {
+  font-family: var(--pe-mono);
+  font-size: 0.675rem;
+  color: var(--pe-muted);
+  flex-shrink: 0;
+}
+
+.owPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+@container (min-width: 440px) {
+  .owTabsRoot {
+    grid-template-columns: minmax(186px, 208px) minmax(0, 1fr);
+    gap: 16px 20px;
+    align-items: start;
+  }
+}
+
+.owBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.owBlockLabel {
+  font-family: var(--pe-serif);
+  font-optical-sizing: auto;
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--pe-star);
+}
+
+.owLimitLabel {
+  color: var(--pe-copper);
+}
+
+.owExamples {
+  font-family: var(--pe-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--pe-ink);
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+ * 4. Bootkit & Clone Quest — Editorial Split Dossier
+ * ========================================================= */
+
+.bkStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--pe-rule-strong);
+}
+
+.bkStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bkStatValue {
+  font-family: var(--pe-mono);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--pe-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bkStatAccent {
+  color: var(--pe-copper);
+}
+
+.bkStatLabel {
+  font-family: var(--pe-sans);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--pe-muted);
+}
+
+.bkTopicList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.bkTopicItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pe-mono);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--pe-ink);
+}
+
+.bkTopicDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--pe-star);
+  flex-shrink: 0;
+}
+
+.bkWorkflow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.bkWorkflowItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--pe-rule);
+}
+
+.bkWorkflowItem:first-child {
+  padding-top: 2px;
+}
+
+.bkWorkflowItem:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.bkWorkflowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.bkWorkflowTitle {
+  font-family: var(--pe-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pe-ink);
+}
+
+.bkWorkflowMeta {
+  font-family: var(--pe-mono);
+  font-size: 0.7rem;
+  color: var(--pe-copper);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+ * Narrow container adjustments (down to 280px)
+ * ========================================================= */
+
+@container (max-width: 340px) {
+  .seriesRow,
+  .axisLabels {
+    grid-template-columns: minmax(60px, 72px) minmax(0, 1fr) minmax(56px, 64px);
+    gap: 8px;
+  }
+
+  .owStageStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+  }
+
+  .owTabHint {
+    display: none;
+  }
+
+  .axisScale {
+    font-size: 0.625rem;
+  }
+
+  .axisMidMinor {
+    display: none;
+  }
+}
+
+@container (max-width: 280px) {
+  .axisMidMajor {
+    display: none;
+  }
+}
+
+@container (max-width: 340px) {
+  .vcMetrics,
+  .bkStats {
+    gap: 6px 8px;
+  }
+
+  .bkStatValue {
+    font-size: 1rem;
+  }
+
+  .vcMetricValue {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .root {
+    padding: 10px 8px;
+  }
+}
+
+/* =========================================================
+ * Reduced motion & global pause respect
+ * ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}
+
+:global(html[data-motion-paused="true"]) .root *,
+:global(html[data-motion-paused="true"]) .root *::before,
+:global(html[data-motion-paused="true"]) .root *::after {
+  transition-duration: 0.001ms !important;
+  animation-duration: 0.001ms !important;
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-20T07:58:00+05:30",
+  "title": "Design System: Sumukha Upadhyaya Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper-canvas": {
+        "role": "neutral",
+        "displayName": "Paper Canvas",
+        "canonical": "#FAF9F6",
+        "tonalRamp": ["#1C1B18", "#35342F", "#54524B", "#78756C", "#9E9B91", "#C6C3B9", "#EAE8E0", "#FAF9F6"]
+      },
+      "sheet-surface": {
+        "role": "neutral",
+        "displayName": "Sheet Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1F1F21", "#3D3D40", "#5E5E63", "#83838A", "#ABABB3", "#D2D2D9", "#F0F0F4", "#FFFFFF"]
+      },
+      "recessed-well": {
+        "role": "neutral",
+        "displayName": "Recessed Well",
+        "canonical": "#F3F2EE",
+        "tonalRamp": ["#1B1A17", "#34322D", "#525049", "#757268", "#9B988D", "#C3C0B5", "#E4E2D9", "#F3F2EE"]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#111315",
+        "tonalRamp": ["#111315", "#24272B", "#3C4148", "#585F69", "#7C8490", "#A5ACB6", "#D2D6DC", "#F2F4F7"]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#525866",
+        "tonalRamp": ["#16181D", "#2B2F39", "#424856", "#525866", "#747B8B", "#9BA2B0", "#C8CDD6", "#EDF0F4"]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#E4E6EB",
+        "tonalRamp": ["#1D1F24", "#363A43", "#545A67", "#767D8D", "#9DA3B1", "#C4C8D2", "#E4E6EB", "#F5F6F8"]
+      },
+      "signal-cobalt": {
+        "role": "primary",
+        "displayName": "Signal Cobalt",
+        "canonical": "#1456D1",
+        "tonalRamp": ["#091D4A", "#0D2E74", "#1141A1", "#1456D1", "#2B6EE5", "#5B93FF", "#9BBEFF", "#EEF4FF"]
+      },
+      "signal-cobalt-ink": {
+        "role": "primary",
+        "displayName": "Signal Cobalt Ink",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1D1F24", "#3C4049", "#606673", "#888E9B", "#B3B8C2", "#D9DCE2", "#F2F4F7", "#FFFFFF"]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#EEF4FF",
+        "tonalRamp": ["#0F1E3D", "#193366", "#264B93", "#3A66BC", "#5F8AE0", "#8EB3F3", "#C3DAFD", "#EEF4FF"]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Carbon Dark Canvas",
+        "canonical": "#0E1012",
+        "tonalRamp": ["#0E1012", "#1B1F24", "#2E343C", "#48505C", "#6A7381", "#939BA8", "#C4C9D2", "#F2F4F7"]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Carbon Elevated Surface",
+        "canonical": "#15181C",
+        "tonalRamp": ["#15181C", "#22272D", "#353C46", "#505966", "#727C8B", "#9AA3B0", "#C8CED7", "#F2F4F7"]
+      },
+      "dark-well": {
+        "role": "neutral",
+        "displayName": "Carbon Recessed Well",
+        "canonical": "#1B1F25",
+        "tonalRamp": ["#1B1F25", "#292F38", "#3D4653", "#586373", "#7A8595", "#A2ABB8", "#CFD4DC", "#F2F4F7"]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Chalk Primary Ink",
+        "canonical": "#F2F4F7",
+        "tonalRamp": ["#111315", "#24282D", "#3F454D", "#606772", "#868D98", "#AEB4BD", "#D6DAE0", "#F2F4F7"]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted Ink",
+        "canonical": "#949BA6",
+        "tonalRamp": ["#181B20", "#2D323B", "#464E5B", "#656E7D", "#949BA6", "#B1B7C0", "#D3D7DD", "#F1F3F6"]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Carbon Hairline Border",
+        "canonical": "#23272F",
+        "tonalRamp": ["#121418", "#23272F", "#383E4A", "#525A69", "#747C8C", "#9DA4B1", "#C8CDD6", "#EFF1F4"]
+      },
+      "dark-cobalt": {
+        "role": "primary",
+        "displayName": "Luminous Cobalt",
+        "canonical": "#5B93FF",
+        "tonalRamp": ["#0C214F", "#12367E", "#1A4EB0", "#2A6AE0", "#5B93FF", "#87B1FF", "#B8D2FF", "#EAF2FF"]
+      },
+      "dark-cobalt-ink": {
+        "role": "primary",
+        "displayName": "Carbon Button Ink",
+        "canonical": "#0E1012",
+        "tonalRamp": ["#0E1012", "#20242A", "#373E47", "#535C68", "#77808C", "#A1A9B3", "#CED3DA", "#F2F4F7"]
+      },
+      "dark-cobalt-wash": {
+        "role": "primary",
+        "displayName": "Deep Cobalt Wash",
+        "canonical": "#14233D",
+        "tonalRamp": ["#0C1629", "#14233D", "#1E3761", "#2B4E8A", "#446FB8", "#6C95DC", "#A3C0F0", "#DEEAFC"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Identity", "purpose": "Portfolio H1 name and case study titles." },
+      "headline": { "displayName": "Section Headline", "purpose": "Section headers across main workbench ledger." },
+      "title": { "displayName": "Card Title", "purpose": "Project card headings and timeline companies." },
+      "body": { "displayName": "Editorial Copy", "purpose": "Prose narratives constrained to 52ch–54ch." },
+      "label": { "displayName": "Monospace Data", "purpose": "Tabular timestamps, benchmark numbers, tags, and code." }
+    },
+    "motion": [
+      { "name": "ui-interactive", "value": "150ms ease-out", "purpose": "Tactile border/background transitions and active scale(0.97)." },
+      { "name": "editorialEnter", "value": "280ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Initial rail and section entrance under reduced-motion no-preference." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Resume Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Signal Cobalt action opening the 1-page PDF resume.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/></svg><span>Resume PDF</span></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border-radius: 6px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 500; text-decoration: none; transition: opacity 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { opacity: 0.9; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Copy Email Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined secondary button copying email address with accessible live confirmation.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span>Copy Email</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 12px; font-weight: 500; cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-secondary:hover { border-color: var(--ink); } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "description": "Square theme switcher toggling paper light and carbon dark modes.",
+      "html": "<button type=\"button\" class=\"ds-theme-toggle\" aria-label=\"Toggle color theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color 150ms ease-out, transform 150ms ease-out; } .ds-theme-toggle:hover { border-color: var(--ink); } .ds-theme-toggle:active { transform: scale(0.97); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Stack Chip Tag",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Compact monospace technology pill on recessed surface well.",
+      "html": "<span class=\"ds-chip\">Optuna TPE / GP-BO</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }"
+    },
+    {
+      "name": "Archive Filter Input",
+      "kind": "input",
+      "refersTo": "input-filter",
+      "description": "Search input inside Systems and Writing archive filters.",
+      "html": "<input type=\"search\" class=\"ds-input-filter\" placeholder=\"Filter by stack or keyword…\" aria-label=\"Filter systems by stack or keyword\" />",
+      "css": ".ds-input-filter { width: 100%; min-height: 36px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-subtle); color: var(--ink); font-family: var(--font-mono); font-size: 14px; } .ds-input-filter::placeholder { color: var(--muted); } .ds-input-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Card Surface",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Top-level hairline-bordered case study container with flush internal dividers.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">ChipCheck (ActiveQual)</h3><p class=\"ds-card-copy\">TPE and GP-BO planners hit 83%–99% discovery within 30–50 simulated episodes.</p></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); } .ds-card-title { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; } .ds-card-copy { margin: 0; font-size: 14px; line-height: 1.6; max-width: 52ch; }"
+    },
+    {
+      "name": "Evaluable Spec Inspector",
+      "kind": "custom",
+      "description": "Flush hairline-divided 4-tab specification switcher inside featured system cards.",
+      "html": "<div class=\"ds-inspector\"><div role=\"tablist\" class=\"ds-inspector-tabs\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-tab ds-tab-active\">Problem</button><button role=\"tab\" aria-selected=\"false\" class=\"ds-tab\">Eval / Result</button></div><div role=\"tabpanel\" class=\"ds-inspector-panel\">Exhaustive physical grid sweeps exceed practical bench budgets.</div></div>",
+      "css": ".ds-inspector { border-top: 1px solid var(--border); padding-top: 4px; } .ds-inspector-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); } .ds-tab { min-height: 36px; margin-bottom: -1px; padding: 8px 10px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 12px; cursor: pointer; } .ds-tab:hover { color: var(--ink); } .ds-tab-active { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; } .ds-inspector-panel { padding-top: 14px; font-size: 14px; line-height: 1.6; color: var(--ink); max-width: 52ch; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Technical Specification Sheet",
+    "overview": "This system frames engineering credentials and case studies like a calm, high-contrast engineering specification sheet built for rapid 10–30 second hiring triage and deep technical inspection. Content renders directly as semantic server-rendered HTML with lightweight interactive leaves, pairing a warm technical-paper light surface with a carbon-slate dark theme toggled without flash of unstyled content.",
+    "keyCharacteristics": [
+      "Warm architectural paper ground in light mode paired with high-contrast carbon surfaces in dark mode.",
+      "Strict three-voice typography pairing characterful geometric display headings with disciplined proportional prose and tabular monospace metrics.",
+      "Flat structural elevation using crisp hairline borders and background surface steps instead of heavy shadows or nested boxes.",
+      "Single Signal Cobalt interactive accent reserved for primary resume CTA, active navigation indicators, and focus outlines."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Accent Rule",
+        "body": "Keep Signal Cobalt strictly under 10% of any viewport so the primary Resume action and active tab state remain unmistakable within 3 seconds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark-CTA Ink Rule",
+        "body": "Filled dark-mode accent buttons switch label text to deep carbon (#0E1012) instead of white to maintain 6.41:1 WCAG AA contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "Because Plus Jakarta Sans has wide horizontal metrics, prose containers cap at 52ch–54ch so rendered desktop lines remain under 80 characters.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline-Over-Shadow Rule",
+        "body": "Never add drop shadows, ambient glows, or frosted backdrop blur to cards or sticky headers; structure comes from spacing, alignment, and 1px dividers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all role=\"tabpanel\" content rendered in initial SSR HTML (using native hidden) so both JS-disabled environments and automated screeners parse full engineering depth.",
+      "Do include measured evaluation baselines, negative findings, and explicit ownership tags on team/forked work.",
+      "Do cap prose lines at 52ch–54ch and apply text-balance on headings and text-pretty on paragraphs.",
+      "Do pair prefers-reduced-motion: reduce with disabled scroll animations and opacity-safe UI transitions (150ms ease-out)."
+    ],
+    "donts": [
+      "Don't nest bordered cards inside outer 12px card surfaces—separate internal regions with flat hairlines and spacing.",
+      "Don't place small decorative ALL-CAPS eyebrows or 01 / 02 numbers above headings.",
+      "Don't render animated progress bars for skills, emoji glyphs, transition-all, gradient buttons/text, backdrop-blur, or 3D canvases on portfolio routes.",
+      "Don't use white text on dark-mode #5B93FF buttons; always use deep #0E1012 ink."
+    ]
+  }
+}

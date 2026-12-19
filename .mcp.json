@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["-y", "shadcn@latest", "mcp"]
+    },
+    "shadcn-ui": {
+      "command": "npx",
+      "args": ["-y", "@sherifbutt/shadcn-ui-mcp-server"]
+    },
+    "magicui": {
+      "command": "npx",
+      "args": ["-y", "@magicuidesign/mcp"]
+    },
+    "base-ui": {
+      "command": "npx",
+      "args": ["-y", "@polvallverdu/base-ui-mcp"]
+    }
+  }
+}

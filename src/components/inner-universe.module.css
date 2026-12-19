@@ -1,0 +1,700 @@
+/* Inner Universe cosmic interior & white-hole exit.
+ * Preserves the exact exit void of Horizon's WebGL2 black hole (#030405)
+ * across the scrollable portfolio interior, then expands through a white-hole
+ * aperture back onto the document's native outer theme (--color-canvas) with
+ * zero persistent theme mutation.
+ */
+
+.root {
+  position: relative;
+  width: 100%;
+  background-color: #030405;
+  color: #f2efea;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* --------------------------------------------------------------------------
+ * Interior cosmic corridor wrapping HomeCatalogue
+ * -------------------------------------------------------------------------- */
+
+.interior {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #030405;
+  overflow: clip;
+}
+
+/* Sticky full-viewport backdrop pinned only inside .interior.
+ * Negative bottom margin prevents adding empty vertical height. */
+.backdropStage {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100dvh;
+  pointer-events: none;
+  overflow: clip;
+  z-index: -2;
+  contain: layout paint style;
+}
+
+.voidBase {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 64% at 50% 42%,
+      #06090e 0%,
+      #030405 56%,
+      #020203 100%
+    );
+}
+
+.starCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Margin galaxies: real public/horizon/galaxy.webp blended over pure black.
+ * Pure (0,0,0) corners + radial mask ensure zero rectangular edges. */
+.galaxyLayer {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.galaxyImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  mix-blend-mode: screen;
+  user-select: none;
+  -webkit-user-drag: none;
+  mask-image: radial-gradient(
+    ellipse 45% 41% at 50% 50%,
+    #000 30%,
+    rgba(0, 0, 0, 0.72) 56%,
+    rgba(0, 0, 0, 0.18) 74%,
+    transparent 86%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 45% 41% at 50% 50%,
+    #000 30%,
+    rgba(0, 0, 0, 0.72) 56%,
+    rgba(0, 0, 0, 0.18) 74%,
+    transparent 86%
+  );
+}
+
+/* Primary spiral galaxy entering upper-right margin past Selected Work */
+.galaxyPrimary {
+  top: 7vh;
+  right: -28vw;
+  width: clamp(320px, 68vw, 1080px);
+  opacity: 0.44;
+}
+
+.galaxyPrimary .galaxyImg {
+  filter: brightness(0.94) contrast(1.06) saturate(0.92);
+}
+
+/* Secondary cool-tinted distant spiral sweeping along left margin */
+.galaxySecondary {
+  top: 24vh;
+  left: -34vw;
+  width: clamp(340px, 74vw, 1180px);
+  opacity: 0.34;
+}
+
+.galaxySecondary .galaxyImg {
+  filter: brightness(0.76) contrast(1.08) saturate(0.68) hue-rotate(-14deg);
+}
+
+/* Tertiary smaller amber-warm spiral deep on lower-right before exit */
+.galaxyTertiary {
+  bottom: -6vh;
+  right: -22vw;
+  width: clamp(280px, 52vw, 820px);
+  opacity: 0.3;
+}
+
+.galaxyTertiary .galaxyImg {
+  filter: brightness(0.82) contrast(1.06) saturate(0.86) sepia(0.14);
+}
+
+/* Quiet corridor attenuation so prose stays effortless to read */
+.proseQuietMask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 50%,
+    rgba(3, 4, 5, 0.56) 0%,
+    rgba(3, 4, 5, 0.34) 48%,
+    rgba(3, 4, 5, 0.08) 78%,
+    rgba(3, 4, 5, 0) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .galaxyPrimary {
+    top: 3vh;
+    right: -18vw;
+    width: clamp(560px, 56vw, 1120px);
+    opacity: 0.64;
+  }
+
+  .galaxySecondary {
+    top: 20vh;
+    left: -24vw;
+    width: clamp(620px, 60vw, 1240px);
+    opacity: 0.52;
+  }
+
+  .galaxyTertiary {
+    bottom: -10vh;
+    right: -15vw;
+    width: clamp(440px, 42vw, 860px);
+    opacity: 0.46;
+  }
+}
+
+@media (min-width: 1280px) {
+  .galaxyPrimary {
+    top: 2vh;
+    right: -14vw;
+    width: clamp(760px, 52vw, 1180px);
+    opacity: 0.84;
+  }
+
+  .galaxySecondary {
+    top: 14vh;
+    left: -18vw;
+    width: clamp(820px, 56vw, 1280px);
+    opacity: 0.66;
+  }
+
+  .galaxyTertiary {
+    bottom: -8vh;
+    right: -12vw;
+    width: clamp(560px, 38vw, 880px);
+    opacity: 0.58;
+  }
+
+  .proseQuietMask {
+    background: linear-gradient(
+      90deg,
+      rgba(3, 4, 5, 0) 0%,
+      rgba(3, 4, 5, 0.14) 16%,
+      rgba(3, 4, 5, 0.52) 32%,
+      rgba(3, 4, 5, 0.6) 50%,
+      rgba(3, 4, 5, 0.52) 68%,
+      rgba(3, 4, 5, 0.14) 84%,
+      rgba(3, 4, 5, 0) 100%
+    );
+  }
+}
+
+@media (min-width: 1680px) {
+  .galaxyPrimary {
+    right: -10vw;
+    opacity: 0.9;
+  }
+
+  .galaxySecondary {
+    left: -14vw;
+    opacity: 0.74;
+  }
+
+  .galaxyTertiary {
+    right: -8vw;
+    opacity: 0.64;
+  }
+}
+
+/* Top & bottom seamless fades matching DescentStage exit and White Hole entry */
+.entryFeather {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: clamp(110px, 16vh, 210px);
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    #030405 0%,
+    rgba(3, 4, 5, 0.72) 36%,
+    rgba(3, 4, 5, 0) 100%
+  );
+}
+
+/* The interior's last 50dvh sits under the pinned finale so the notes rule is
+ * exactly the stage centre when the stage pins (see .exitRoot). */
+.exitFeather {
+  display: none;
+}
+
+.exitTail {
+  height: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exitTail {
+    height: calc(50dvh - 0.5px);
+  }
+}
+
+/* Scoped dark tokens over transparent canvas so sibling content never sits on an opaque wash */
+.content {
+  position: relative;
+  /* Keep the engravings in the same blending context as the galaxy. */
+  width: 100%;
+  background: transparent;
+  color: #f2efea;
+
+  --canvas: transparent;
+  --surface: rgba(22, 20, 18, 0.68);
+  --surface-subtle: rgba(242, 239, 234, 0.06);
+  --ink: #f2efea;
+  --muted: #b9b2a6;
+  --border: rgba(242, 239, 234, 0.14);
+  --rule-strong: rgba(242, 239, 234, 0.28);
+  --accent: #f0b46c;
+  --accent-ink: #0e0c0a;
+  --accent-subtle: rgba(240, 180, 108, 0.14);
+
+  --color-canvas: transparent;
+  --color-surface: rgba(22, 20, 18, 0.68);
+  --color-surface-subtle: rgba(242, 239, 234, 0.06);
+  --color-ink: #f2efea;
+  --color-muted: #b9b2a6;
+  --color-border: rgba(242, 239, 234, 0.14);
+  --color-rule-strong: rgba(242, 239, 234, 0.28);
+  --color-accent: #f0b46c;
+  --color-accent-ink: #0e0c0a;
+  --color-accent-subtle: rgba(240, 180, 108, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+ * White-Hole Exit Sequence
+ *
+ * The exit root is pulled up by one stage height so the pinned stage is
+ * centred on the last Engineering Notes rule. The canvas is transparent until
+ * the page scrolls the rule to the vertical centre, so the line is drawn in
+ * place; the stage then veils the backdrop and the line opens into plasma.
+ * -------------------------------------------------------------------------- */
+
+.exitRoot {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 100%;
+  pointer-events: none;
+  color: #f2efea;
+  margin-top: 0;
+}
+
+.exitTrack {
+  position: relative;
+  width: 100%;
+}
+
+.exitSticky {
+  position: relative;
+  width: 100%;
+  min-height: max(100dvh, 560px);
+  overflow: clip;
+}
+
+.exitVisualStage {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.whiteHoleCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.exitRoot[data-renderer="fallback"] .whiteHoleCanvas {
+  display: none;
+}
+
+/* DOM stand-ins only appear when WebGL2 is unavailable. */
+.fallbackVeil,
+.fallbackLine,
+.fallbackBody {
+  display: none;
+}
+
+.exitRoot[data-renderer="fallback"] .fallbackVeil {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background-color: #030405;
+  opacity: 1;
+}
+
+.exitRoot[data-renderer="fallback"] .fallbackLine {
+  display: block;
+  position: absolute;
+  inset-inline: 2%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(240, 150, 70, 0) 0%,
+    rgba(240, 150, 70, 0.55) 22%,
+    rgba(255, 244, 222, 0.95) 50%,
+    rgba(240, 150, 70, 0.55) 78%,
+    rgba(240, 150, 70, 0) 100%
+  );
+  opacity: 0;
+}
+
+.exitRoot[data-renderer="fallback"] .fallbackBody {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 3.2 / 1;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.whiteHoleFallback {
+  width: 100%;
+  height: 100%;
+}
+
+.fallbackSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallbackFlow {
+  animation: whiteHoleFlow 9s linear infinite;
+}
+
+@keyframes whiteHoleFlow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+:global(html[data-motion-paused="true"]) .fallbackFlow {
+  animation-play-state: paused;
+}
+
+@media (max-width: 799px) {
+  .exitRoot[data-renderer="fallback"] .fallbackBody {
+    left: 0;
+    top: 0;
+  }
+}
+
+/* Contact: left column mirroring the hero's name block with generous clearance. */
+.contactShell {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(32px, 5vw, 72px);
+  padding-top: 3rem;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+
+  --ink: #f2efea;
+  --muted: #b9b2a6;
+  --border: rgba(242, 239, 234, 0.22);
+  --accent: #f0b46c;
+  --surface: rgba(22, 20, 18, 0.72);
+  --color-ink: #f2efea;
+  --color-muted: #b9b2a6;
+  --color-border: rgba(242, 239, 234, 0.22);
+  --color-rule-strong: rgba(242, 239, 234, 0.34);
+  --color-accent: #f0b46c;
+  --color-accent-ink: #0e0c0a;
+  --color-surface: rgba(22, 20, 18, 0.72);
+  --color-canvas: #030405;
+}
+
+.contactShell[data-interactive="true"] .contactInner {
+  pointer-events: auto;
+}
+
+.contactInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: min(100%, 33rem);
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.contactHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, min(5.4vw, 9.4vh), 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.contactSub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.95rem, min(1.55vw, 2.65vh), 1.45rem);
+  line-height: 1.25;
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+.contactEmailLink {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: clamp(0.4rem, 1.6vh, 1rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, min(2.1vw, 3.6vh), 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-strong);
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+  transition-property: color, text-decoration-color;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.contactEmailLink:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(0.4rem, 1.8vh, 1.1rem);
+}
+
+.resumeAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid var(--color-ink);
+  background-color: var(--color-ink);
+  color: #0e0c0a;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition-property: opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.resumeAction:hover {
+  opacity: 0.88;
+}
+
+.resumeAction:active {
+  transform: scale(0.97);
+}
+
+.contactMeta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.contactProfiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition-property: color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.profileLink:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contactShell a:focus-visible,
+.contactShell button:focus-visible {
+  outline: 2px solid #5b93ff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Stage + track metrics. Tight direct emergence with zero dead scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .exitRoot {
+    margin-top: -100dvh;
+  }
+
+  .exitTrack {
+    height: calc(100dvh + 115dvh);
+  }
+
+  .exitSticky {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
+  .exitTrack {
+    height: calc(100dvh + 125dvh);
+  }
+}
+
+/* Phones: white hole above, contact stacked cleanly below. */
+@media (max-width: 799px) {
+  .contactShell {
+    align-items: flex-end;
+    padding-inline: 20px;
+    padding-top: 0;
+    padding-bottom: clamp(28px, 5.5dvh, 52px);
+  }
+
+  .contactInner {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .contactHeading {
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
+
+  .contactSub {
+    font-size: 1rem;
+  }
+
+  .contactEmailLink {
+    font-size: clamp(1.05rem, 5.6vw, 1.4rem);
+  }
+
+  .contactProfiles {
+    gap: 2px 10px;
+  }
+
+  .profileLink {
+    font-size: 0.72rem;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 799px) and (max-height: 700px) {
+  .contactShell {
+    padding-bottom: clamp(18px, 3.5dvh, 28px);
+  }
+
+  .contactInner {
+    gap: 8px;
+  }
+
+  .contactHeading {
+    font-size: clamp(1.9rem, 8.6vw, 2.5rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Reduced Motion: one composed screen, resting scene, no pinned scroll.
+ * -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxyLayer,
+  .contactShell {
+    will-change: auto;
+  }
+
+  .exitRoot {
+    margin-top: 0;
+    background-color: #030405;
+  }
+
+  .exitTrack {
+    height: auto;
+  }
+
+  .exitSticky {
+    position: relative;
+    height: max(100dvh, 560px);
+  }
+
+  .contactShell {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .fallbackFlow {
+    animation: none;
+  }
+
+  .exitRoot[data-renderer="fallback"] .fallbackVeil {
+    opacity: 1 !important;
+  }
+}

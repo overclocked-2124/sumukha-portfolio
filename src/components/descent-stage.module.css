@@ -1,0 +1,250 @@
+.root {
+  /* Match stage (100dvh) units on mobile so dynamic browser toolbars never
+     skew track - stage scrollable distance mid-scroll. */
+  --horizon-track-height: 192dvh;
+  position: relative;
+  width: 100%;
+  background-color: #000000;
+}
+
+.root[data-static="true"] {
+  --horizon-track-height: auto;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: var(--horizon-track-height);
+  min-height: 100dvh;
+  background-color: #000000;
+}
+
+.root[data-static="true"] .track {
+  height: auto;
+  min-height: 0;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  min-height: 540px;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.root[data-static="true"] .stage {
+  position: relative;
+  height: 100dvh;
+  min-height: 540px;
+}
+
+/* Full-bleed live WebGL2 shader layer (visible from first paint in normal mode). */
+.mediaViewport {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Still fallback image rendered strictly for JS-free (<noscript>), reduced-motion,
+   or WebGL-unavailable contexts — never shown in the animated WebGL path. */
+.fallbackImg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  background-color: #000000;
+  object-fit: contain;
+  object-position: 50% 72%;
+}
+
+/* Live DOM typography layer (never baked into canvas or image). */
+.overlayLayer {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Mobile-first (< 800px): stacked two-line name upper-left, generous clearance above horizon (x50%, y68%). */
+.headerBlock {
+  position: absolute;
+  top: clamp(4.5rem, 11vh, 6.5rem);
+  left: 5vw;
+  right: 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  will-change: transform, opacity;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.65rem, 11.8vw, 4.75rem);
+  line-height: 0.93;
+  letter-spacing: -0.04em;
+  color: #F7F8FA;
+}
+
+.nameLine {
+  display: block;
+}
+
+.role {
+  margin: clamp(0.6rem, 1.5vh, 1rem) 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1rem, 4.2vw, 1.35rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #F2F4F7;
+}
+
+.actions {
+  margin-top: clamp(1.1rem, 2.8vh, 1.75rem);
+  pointer-events: auto;
+}
+
+.skipLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #F2F4F7;
+  text-decoration: none;
+  border-radius: 4px;
+  transition-property: opacity, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.skipLink:hover {
+  color: #5B93FF;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.skipLink:focus-visible {
+  outline: 2px solid #5B93FF;
+  outline-offset: 4px;
+}
+
+/* Scoped overlap wrapper around InnerUniverse / HomeCatalogue.
+   Pulls Selected Work directly underneath the center bright horizon line formed at p=1.
+   Mobile lands flush on the horizon midline so the copper rule merges into the single hairline. */
+.catalogueOverlap {
+  position: relative;
+  z-index: 6;
+  margin-top: -50dvh;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Keyboard users tabbing into #projects always see content immediately. */
+.catalogueOverlap:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Static / reduced-motion / fallback hero stacks cleanly with zero overlap. */
+.root[data-static="true"] + .catalogueOverlap {
+  margin-top: 0;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Desktop & landscape tablet (>= 800px): exact realistic composition with generous disk clearance. */
+@media (min-width: 800px) {
+  .root {
+    --horizon-track-height: 240vh;
+  }
+
+  .catalogueOverlap {
+    margin-top: calc(-50dvh + 2px);
+  }
+
+  .fallbackImg {
+    object-fit: cover;
+    object-position: 73% 51%;
+  }
+
+  .headerBlock {
+    top: 50%;
+    left: 4vw;
+    right: auto;
+    max-width: 39vw;
+    transform: translate3d(0, -46%, 0);
+  }
+
+  .name {
+    font-size: clamp(2.6rem, min(6.2vw, 10.8vh), 6.5rem);
+    line-height: 0.91;
+    letter-spacing: -0.04em;
+  }
+
+  .role {
+    margin-top: clamp(0.65rem, 1.8vh, 1.2rem);
+    font-size: clamp(0.95rem, min(1.55vw, 2.65vh), 1.45rem);
+    line-height: 1.25;
+  }
+
+  .actions {
+    margin-top: clamp(2.25rem, 7vh, 5rem);
+  }
+
+  .skipLink {
+    min-height: 36px;
+    font-size: clamp(0.875rem, min(1vw, 1.8vh), 1.05rem);
+  }
+}
+
+/* Reduced motion collapses the scroll track and disables overlap so content is instantly readable. */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --horizon-track-height: auto;
+  }
+
+  .root .track {
+    height: auto !important;
+    min-height: 0;
+  }
+
+  .root .stage {
+    position: relative;
+    height: 100dvh;
+    min-height: 540px;
+  }
+
+  .catalogueOverlap {
+    margin-top: 0 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}

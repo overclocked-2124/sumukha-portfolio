@@ -2,7 +2,7 @@ import * as React from "react";
 
 interface NoteContentRendererProps {
   content: string;
-  compact?: boolean;
+  headingTag?: "h2" | "h5";
 }
 
 type ParsedBlock =
@@ -83,7 +83,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
         <code
           key={idx}
           translate="no"
-          className="px-1.5 py-0.5 rounded-[4px] bg-[#E4E1D8] border border-[#D5D1C5] font-mono text-[0.875em] text-[#141517]"
+          className="px-1.5 py-0.5 rounded-md bg-[var(--color-surface-subtle)] border border-[var(--color-border)] font-mono text-[0.875em] text-[var(--color-ink)]"
         >
           {token.slice(1, -1)}
         </code>
@@ -91,7 +91,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
     }
     if (token.startsWith("**") && token.endsWith("**") && token.length >= 4) {
       return (
-        <strong key={idx} className="font-semibold text-[#141517]">
+        <strong key={idx} className="font-semibold text-[var(--color-ink)]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -109,31 +109,21 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
 
 export function NoteContentRenderer({
   content,
-  compact = false,
+  headingTag: Heading = "h2",
 }: NoteContentRendererProps) {
   const blocks = parseNoteBlocks(content);
 
   return (
-    <div
-      className={
-        compact
-          ? "flex flex-col gap-3.5 text-sm text-[#141517] leading-relaxed"
-          : "flex flex-col gap-6 text-base text-[#141517] leading-relaxed max-w-[68ch]"
-      }
-    >
+    <div className="flex flex-col gap-6 text-base text-[var(--color-ink)] leading-relaxed max-w-[54ch]">
       {blocks.map((block, idx) => {
         if (block.type === "heading") {
           return (
-            <h2
+            <Heading
               key={idx}
-              className={
-                compact
-                  ? "text-base font-bold text-[#141517] tracking-tight mt-2 pt-3 border-t border-[#D5D1C5]"
-                  : "text-xl font-bold text-[#141517] tracking-tight mt-6 pt-6 border-t border-[#D5D1C5] scroll-mt-24"
-              }
+              className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--color-ink)] mt-5 pt-6 border-t border-[var(--color-border)] scroll-mt-24 text-balance"
             >
               {renderInlineMarkdown(block.text)}
-            </h2>
+            </Heading>
           );
         }
 
@@ -142,12 +132,12 @@ export function NoteContentRenderer({
             <div
               key={idx}
               translate="no"
-              className="my-1 rounded-[6px] border border-[#D5D1C5] bg-[#FAF9F5] overflow-hidden"
+              className="my-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden"
             >
-              <div className="flex items-center justify-between px-3.5 py-1.5 bg-[#E4E1D8] border-b border-[#D5D1C5] text-xs font-mono text-[#52514C]">
+              <div className="flex items-center justify-between px-4 py-2 bg-[var(--color-surface-subtle)] border-b border-[var(--color-border)] text-xs font-mono text-[var(--color-muted)]">
                 <span>{block.lang || "source"}</span>
               </div>
-              <pre className="p-3.5 m-0 leading-relaxed font-mono text-xs sm:text-sm text-[#141517] overflow-x-auto">
+              <pre className="p-4 m-0 leading-relaxed font-mono text-xs sm:text-sm text-[var(--color-ink)] overflow-x-auto">
                 <code>{block.code}</code>
               </pre>
             </div>
@@ -158,13 +148,13 @@ export function NoteContentRenderer({
           return (
             <ul
               key={idx}
-              className="list-none p-0 m-0 flex flex-col gap-2 text-[#141517]"
+              className="list-none p-0 m-0 flex flex-col gap-2 text-[var(--color-ink)]"
             >
               {block.items.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5 min-w-0">
                   <span
                     aria-hidden="true"
-                    className="font-mono text-[#B43900] select-none shrink-0"
+                    className="font-mono text-[var(--color-accent)] select-none shrink-0"
                   >
                     –
                   </span>

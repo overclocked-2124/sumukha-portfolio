@@ -1,0 +1,193 @@
+@layer components {
+  .plate {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    filter: url("#plate-ink");
+  }
+
+  :global(.dark) .plate {
+    filter: url("#plate-ink") invert(1) brightness(0.92);
+  }
+
+  /* Warm ivory-copper engraving integration strictly for the homepage cosmic atlas.
+   * #plate-ink knocks out white paper luminance to full alpha = 0 so edges never
+   * form visible rectangles over stars or nebulae; sepia/contrast gently warms
+   * the ink strokes to match the accretion disk's ivory-copper plasma. */
+  .plateAtlas,
+  :global(.dark) .plateAtlas {
+    filter: url("#plate-ink") invert(1) sepia(0.26) saturate(1.12)
+      brightness(0.98) contrast(1.06);
+    opacity: 0.92;
+    transition-property: opacity, filter, transform;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    :global([data-plate-stage]:hover) .plateAtlas,
+    :global([data-plate-stage]:focus-within) .plateAtlas {
+      filter: url("#plate-ink") invert(1) sepia(0.42) saturate(1.32)
+        brightness(1.08) contrast(1.08);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plateAtlas,
+    :global(.dark) .plateAtlas {
+      transition-duration: 0ms;
+    }
+  }
+
+  :global(html[data-motion-paused="true"]) .plateAtlas {
+    transition-duration: 0ms;
+  }
+}
+
+/* Scoped modern scientific atlas surface tokens for inner pages.
+ * Keeps globals.css untouched while giving inner pages warm drafting-paper
+ * depth in light mode and intentional petrol-tinted carbon in dark mode. */
+.atlasSurface {
+  --canvas: #FAF9F5;
+  --surface: #F4F2EC;
+  --surface-subtle: #EFEDE6;
+  --ink: #121518;
+  --muted: #4F5663;
+  --border: #DFDDD4;
+  --rule-strong: #BFC2B9;
+  --accent: #1456D1;
+  --accent-ink: #FFFFFF;
+  --accent-subtle: #EAF1FC;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-subtle: var(--accent-subtle);
+
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+:global(.dark) .atlasSurface {
+  --canvas: #0B1317;
+  --surface: #101C22;
+  --surface-subtle: #15242C;
+  --ink: #ECF2F4;
+  --muted: #96AAB6;
+  --border: #20333E;
+  --rule-strong: #355060;
+  --accent: #5B93FF;
+  --accent-ink: #0B1317;
+  --accent-subtle: #132844;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-subtle: var(--accent-subtle);
+}
+
+/* Whisper-quiet opening wash: drafting paper tone in light, deep petrol inkwell in dark */
+.atlasOpeningBand {
+  background-image: linear-gradient(
+    to bottom,
+    #F3F1EA 0%,
+    rgba(250, 249, 245, 0) 100%
+  );
+}
+
+:global(.dark) .atlasOpeningBand {
+  background-image: linear-gradient(
+    to bottom,
+    #112028 0%,
+    rgba(11, 19, 23, 0) 100%
+  );
+}
+
+/* Classic scientific-treatise double engraved horizontal rule */
+.doubleRuleBottom {
+  position: relative;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.doubleRuleBottom::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border);
+  pointer-events: none;
+}
+
+.doubleRuleTop {
+  position: relative;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.doubleRuleTop::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--border);
+  pointer-events: none;
+}
+
+/* Restrained tonal inset band (extracts, featured conversation) */
+.monographInset {
+  background-color: var(--surface);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+/* Subtle fine plate caption underline & typographic rhythm */
+.folioMeta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapterTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.openingDisplay {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--ink);
+  text-wrap: balance;
+}
